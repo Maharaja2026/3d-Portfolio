@@ -1,89 +1,49 @@
+# Maharaja S — 3D Developer Portfolio
 
+Personal portfolio of **Maharaja S**, full-stack developer (React, Next.js, Node.js, Spring Boot, FastAPI, React Native).
 
-# 3D Portfolio Website
+Live: https://maharaja-3d-portfolio.vercel.app/
 
-Welcome to the 3D Portfolio Website! This README provides an overview of the project, including setup instructions, features, and additional information to help you get started.
+## Stack
 
-## Table of Contents
-- [Introduction](#introduction)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+- React 18 + Vite 4
+- Three.js, React Three Fiber and Drei for the 3D studio scene
+- Framer Motion for UI and scene transitions
+- Tailwind CSS 3 for styling
 
-## Introduction
+## Getting started
 
-The 3D Portfolio Website is a modern, visually appealing online portfolio designed to showcase your work using 3D animations and effects. It aims to provide a unique and engaging experience for visitors, making your projects stand out.
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run preview  # serve the production build
+```
 
-## Features
+## Project structure
 
-- **3D Animations**: Smooth and interactive 3D elements to enhance user engagement.
-- **Responsive Design**: Optimized for all devices, including desktops, tablets, and mobile phones.
-- **Dynamic Content**: Easily customizable to display your own projects and information.
-- **Cross-Browser Compatibility**: Works seamlessly across major web browsers.
-- **Performance Optimized**: Ensures fast loading times and smooth interactions.
+```
+src/
+  data/portfolio.js        # All portfolio content (profile, experience, projects, skills)
+  components/
+    canvas/                # 3D scene: SceneCanvas (lazy-loaded), Scene, Office, Avatar
+    sections/              # Page sections: Hero, About, Experience, Projects, Skills, Education, Contact
+    layout/Header.jsx      # Fixed navigation and mobile menu
+    ui/                    # Shared UI: icons, reveal animation, section heading
+  hooks/                   # useActiveSection (scroll-driven scene state), useMediaQuery
+public/
+  models/, animations/     # Meshopt-compressed glTF assets
+  textures/                # Baked room texture and monitor video
+  projects/                # Project screenshots (WebP)
+  Maharaja-S-Full-Stack-Developer-Resume.pdf
+```
 
-## Technologies Used
+Content changes only need `src/data/portfolio.js`. To update the résumé, replace the PDF in `public/` and keep the same filename.
 
-- **React-JS**: For the structure of the website.
-- **CSS3/Tailwind**: For styling and layout.
-- **JavaScript**: For interactivity and functionality.
-- **Three.js**: For rendering 3D graphics.
-- **GLTF**: For 3D model format.
-- **Webpack**: For module bundling and build optimization.
+## 3D assets
 
-## Installation
+Models and animations are compressed with [glTF Transform](https://gltf-transform.dev/) (`meshopt`, WebP textures). Drei's `useGLTF` decodes meshopt automatically. The original Blender scene lives in `blender/`.
 
-To set up the project locally, follow these steps:
+## Credits
 
-1. **Clone the repository**:
-    ```bash
-    git clone https://github.com/SudeepAcharjee/3d-Portfolio.git
-    cd 3d-portfolio-website
-    ```
-
-2. **Install dependencies**:
-    ```bash
-    npm install
-    ```
-
-3. **Run the development server**:
-    ```bash
-    npm start
-    ```
-    The website will be available at `http://localhost:8080`.
-
-## Usage
-
-To customize the portfolio with your own content:
-
-1. **Edit the jsx files** in the `src` directory to add your personal information and projects.
-2. **Modify the CSS files** to match your preferred styles and colors.
-3. **Add your own 3D models** in the `assets/models` directory and update the paths in the JavaScript files.
-
-
-## Contributing
-
-Contributions are welcome! If you'd like to contribute, please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch: `git checkout -b feature/your-feature`.
-3. Make your changes and commit them: `git commit -m 'Add some feature'`.
-4. Push to the branch: `git push origin feature/your-feature`.
-5. Submit a pull request.
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for more information.
-
-## Contact
-
-If you have any questions or feedback, please feel free to reach out:
-
-- **Email**: sudeepacharjeegp@gmail.com
-- **GitHub**: [Sudeep Acharjee](https://github.com/SudeepAcharjee/3d-Portfolio.git)
-- **User-Portfolio**: [Sudeep Acharjee](https://sudeep-acharjee.me)
-Thank you for checking out the 3D Portfolio Website! We hope you find it useful and inspiring for your own projects.
+The 3D room and scroll-driven scene concept are based on the open-source R3F portfolio template by Sudeep Acharjee.
